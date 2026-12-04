@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vepaly-Online | Lesson 2 Audio Test (Words, Phrases & Stress)</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { margin: 0; background: #12151c; color: #f1f5f9; padding: 14px; }
+    .container { max-width: 680px; margin: 0 auto; background: #1e2430; border-radius: 12px; padding: 20px; border: 1px solid #2e3748; }
+    h1 { font-size: 19px; margin: 0 0 4px; color: #f59e0b; }
+    .subtitle { font-size: 13px; color: #94a3b8; margin-bottom: 10px; }
+    .author-badge { background: #0f172a; border-left: 3px solid #f59e0b; padding: 8px 10px; font-size: 12px; color: #e2e8f0; border-radius: 4px; margin-bottom: 16px; line-height: 1.4; }
+    label { display: block; font-size: 14px; margin: 12px 0 6px; color: #cbd5e1; }
+    input[type="text"] { width: 100%; padding: 11px; border-radius: 8px; border: 1px solid #3b465c; background: #0f131a; color: #fff; font-size: 15px; }
+    .btn { width: 100%; padding: 13px; margin-top: 16px; background: #f59e0b; color: #111; font-weight: bold; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; text-align: center; display: block; text-decoration: none; }
+    .btn-tg { background: #0284c7; color: #fff; margin-top: 10px; }
+    .btn-secondary { background: #334155; color: #f1f5f9; margin-top: 10px; }
+    .btn-audio { background: #2563eb; color: #fff; border: none; border-radius: 6px; padding: 6px 12px; font-size: 13px; font-weight: bold; cursor: pointer; margin-bottom: 8px; display: inline-flex; align-items: center; gap: 5px; }
+    .btn-audio:active { background: #1d4ed8; }
+    .question { background: #151922; padding: 14px; border-radius: 8px; margin-bottom: 12px; border: 1px solid #283040; }
+    .q-title { font-weight: bold; margin-bottom: 10px; font-size: 15px; line-height: 1.4; }
+    .option { display: block; padding: 9px 10px; margin: 6px 0; background: #1e2430; border-radius: 6px; cursor: pointer; font-size: 14px; }
+    .option input { margin-right: 8px; }
+    .result-box { padding: 18px; border-radius: 8px; margin-top: 10px; text-align: center; }
+    .pass { background: #064e3b; border: 1px solid #10b981; }
+    .fail { background: #7f1d1d; border: 1px solid #ef4444; }
+    .review-item { text-align: left; background: #151922; padding: 10px 12px; border-radius: 6px; margin-top: 8px; font-size: 13px; border-left: 3px solid #ef4444; }
+    .footer-sign { margin-top: 20px; padding-top: 12px; border-top: 1px solid #2e3748; font-size: 11.5px; color: #94a3b8; text-align: center; line-height: 1.4; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>VEPALY-ONLINE EDUCATION CENTER</h1>
+    <div class="subtitle">Beginner Russian (Level A1) • Lesson 2 Audio Assessment (Words, Phrases &amp; Stress)</div>
+    <div class="author-badge">
+      <strong>Academic Board &amp; Founder:</strong> Muhammetgurbanov Ishanguly Annaberdiyevich<br>
+      <em>Senior Reviewer • Founder of Vepaly-Online Education Center</em>
+    </div>
+
+    <div id="setup-screen">
+      <p style="font-size: 14px; color: #cbd5e1; line-height: 1.5; margin-top:0;">
+        <strong>Focus:</strong> Audio Listening, Everyday Phrases, Vocabulary &amp; Stress<br>
+        <strong>Questions:</strong> 15 • <strong>Minimum Pass Score:</strong> 70% (11/15)
+      </p>
+      <label for="studentName">Student Full Name:</label>
+      <input type="text" id="studentName" placeholder="Enter your full name..." />
+      <button class="btn" onclick="startQuiz()">Start Audio Test</button>
+    </div>
+
+    <div id="quiz-screen" class="hidden">
+      <div id="questionsContainer"></div>
+      <button class="btn" onclick="submitQuiz()">Submit Answers</button>
+    </div>
+
+    <div id="result-screen" class="hidden"></div>
+
+    <div class="footer-sign">
+      Reviewed &amp; Approved by <strong>Muhammetgurbanov Ishanguly Annaberdiyevich</strong><br>
+      Senior Reviewer • Founder of Vepaly-Online Education Center
+    </div>
+  </div>
+  <script>
+    const questions = [
+      { speak: "Спасибо", q: "1. [AUDIO & STRESS] Listen and choose the stressed syllable:", opts: ["СПА-си-бо", "спа-СИ-бо", "спа-си-БО"], ans: 1 },
+      { speak: "Пожалуйста", q: "2. [AUDIO & STRESS] Listen and choose the stressed syllable:", opts: ["ПО-жа-луй-ста", "по-ЖА-луй-ста", "по-жа-луй-СТА"], ans: 1 },
+      { speak: "Извините", q: "3. [AUDIO & STRESS] Listen and choose the stressed syllable:", opts: ["ИЗ-ви-ни-те", "из-ВИ-ни-те", "из-ви-НИ-те"], ans: 2 },
+      { speak: "Хорошо", q: "4. [AUDIO & STRESS] Listen and choose the stressed syllable:", opts: ["ХО-ро-шо", "хо-РО-шо", "хо-ро-ШО"], ans: 2 },
+      { speak: "Телефон", q: "5. [AUDIO & STRESS] Listen and choose the stressed syllable:", opts: ["ТЕ-ле-фон", "те-ЛЕ-фон", "те-ле-ФОН"], ans: 2 },
+      { speak: "Я не понимаю. Повторите, пожалуйста.", q: "6. [AUDIO PHRASE] Listen to the phrase and choose its meaning:", opts: ["Speak more slowly, please.", "I don't understand. Please repeat.", "How much does this cost?"], ans: 1 },
+      { speak: "Говорите медленнее, пожалуйста.", q: "7. [AUDIO PHRASE] Listen to the phrase and choose its meaning:", opts: ["Speak more slowly, please.", "Where are you from?", "No problem! Of course!"], ans: 0 },
+      { speak: "Сколько это стоит?", q: "8. [AUDIO PHRASE] Listen and translate:", opts: ["What does this mean?", "Please give me tea.", "How much does this cost?"], ans: 2 },
+      { speak: "Откуда вы?", q: "9. [AUDIO PHRASE] Listen and choose the English translation:", opts: ["What is your name?", "Where are you from?", "How are you?"], ans: 1 },
+      { speak: "Добро пожаловать!", q: "10. [AUDIO PHRASE] Listen and translate:", opts: ["Welcome!", "See you tomorrow!", "Have a nice day!"], ans: 0 },
+      { speak: "Семья", q: "11. [AUDIO WORD] Listen to the word and select its meaning:", opts: ["School", "Family", "Street"], ans: 1 },
+      { speak: "Учитель", q: "12. [AUDIO WORD] Listen to the word and select its meaning:", opts: ["Student", "Friend", "Teacher"], ans: 2 },
+      { speak: "Увидимся завтра!", q: "13. [AUDIO PHRASE] Listen and choose the translation:", opts: ["See you tomorrow!", "Everything is fine.", "Excuse me, may I ask?"], ans: 0 },
+      { speak: "Жена и муж", q: "14. [AUDIO WORD] Listen and select the English meaning:", opts: ["Son and daughter", "Wife and husband", "Brother and sister"], ans: 1 },
+      { speak: "Хорошего дня!", q: "15. [AUDIO PHRASE] Listen and choose the translation:", opts: ["Pleased to meet you!", "Have a nice day!", "What does this mean?"], ans: 1 }
+    ];
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        alert("Audio is not supported in this browser. Open in Chrome or Safari.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "ru-RU";
+      utter.rate = 0.85;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function startQuiz() {
+      const name = document.getElementById("studentName").value.trim();
+      if (!name) { alert("Please enter your name first."); return; }
+      document.getElementById("setup-screen").classList.add("hidden");
+      document.getElementById("quiz-screen").classList.remove("hidden");
+
+      const container = document.getElementById("questionsContainer");
+      container.innerHTML = "";
+      questions.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "question";
+        div.innerHTML = `<button type="button" class="btn-audio" onclick="speakText('${item.speak}')">🔊 Listen to Audio</button>` +
+          `<div class="q-title">${item.q}</div>` +
+          item.opts.map((o, oIdx) => `
+            <label class="option">
+              <input type="radio" name="q${idx}" value="${oIdx}" /> ${o}
+            </label>
+          `).join("");
+        container.appendChild(div);
+      });
+      window.scrollTo(0, 0);
+    }
+
+    function submitQuiz() {
+      const name = document.getElementById("studentName").value.trim();
+      let score = 0;
+      let mistakesHtml = "";
+
+      questions.forEach((item, idx) => {
+        const checked = document.querySelector(`input[name="q${idx}"]:checked`);
+        if (checked && Number(checked.value) === item.ans) {
+          score++;
+        } else {
+          const userAns = checked ? item.opts[Number(checked.value)] : "No answer";
+          mistakesHtml += `<div class="review-item">
+            <strong>${item.q}</strong> (${item.speak})<br>
+            Your answer: <span style="color:#fca5a5;">${userAns}</span><br>
+            Correct: <span style="color:#6ee7b7;">${item.opts[item.ans]}</span>
+          </div>`;
+        }
+      });
+
+      const total = questions.length;
+      const percent = Math.round((score / total) * 100);
+      const passed = percent >= 70;
+      const statusText = passed ? "PASSED" : "NOT PASSED";
+
+      const reportText = encodeURIComponent(
+        `Vepaly-Online Education Center\nLesson 2 Audio Test (Words, Phrases & Stress)\nStudent: ${name}\nScore: ${score}/${total} (${percent}%)\nStatus: ${statusText}\nReviewed by: Muhammetgurbanov Ishanguly Annaberdiyevich`
+      );
+
+      document.getElementById("quiz-screen").classList.add("hidden");
+      const res = document.getElementById("result-screen");
+      res.classList.remove("hidden");
+      res.innerHTML = `
+        <div class="result-box ${passed ? "pass" : "fail"}">
+          <h2 style="margin:0 0 8px;">${passed ? "PASSED ✅" : "NOT PASSED ❌"}</h2>
+          <p style="margin:4px 0;"><strong>Student:</strong> ${name}</p>
+          <p style="margin:4px 0;"><strong>Score:</strong> ${score} / ${total} (${percent}%)</p>
+          <p style="font-size:13px; margin:6px 0 0;">Minimum pass standard: 70% (11/15)</p>
+        </div>
+        <a class="btn btn-tg" href="https://t.me{reportText}" target="_blank">Send Result to Curator (Telegram)</a>
+        <button class="btn btn-secondary" onclick="location.reload()">Retake Test</button>
+        ${mistakesHtml ? `<h3 style="font-size:15px; margin-top:18px;">Review Mistakes:</h3>${mistakesHtml}` : ""}
+      `;
+      window.scrollTo(0, 0);
+    }
+  </script>
+</body>
+</html>
